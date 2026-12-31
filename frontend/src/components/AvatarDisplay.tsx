@@ -35,7 +35,15 @@ export function AvatarDisplay({
   const val = value || '/avatars/cool-gamer-boy.jpg';
   if (val.startsWith('/') || val.startsWith('http')) {
     const objectPosition = AVATAR_OBJECT_POSITION[val] ?? '50% 20%';
-    return <img src={val} alt={alt} className={className} style={{ objectPosition }} />;
+    return (
+      <img
+        src={val}
+        alt={alt}
+        className={className}
+        style={{ objectPosition }}
+        decoding="async"
+      />
+    );
   }
   return <span className={emojiClassName}>{val}</span>;
 }

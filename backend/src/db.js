@@ -21,6 +21,10 @@ mkdirSync(dirname(dbPath), { recursive: true });
 
 export const db = new DatabaseSync(dbPath);
 db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA synchronous = NORMAL;');
+db.exec('PRAGMA temp_store = MEMORY;');
+db.exec('PRAGMA cache_size = -16000;');
+db.exec('PRAGMA mmap_size = 134217728;');
 db.exec('PRAGMA foreign_keys = ON;');
 
 export function computeLevel(xp) {
@@ -238,6 +242,13 @@ export function initSchema() {
   if (!uCols.includes('preferred_board')) {
     db.exec("ALTER TABLE users ADD COLUMN preferred_board TEXT NOT NULL DEFAULT 'CBSE';");
   }
+
+  // Performance indexes for hot quiz, leaderboard, and avatar queries
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_questions_filter ON questions(board, medium, std, subject);
+    CREATE INDEX IF NOT EXISTS idx_users_xp ON users(xp DESC);
+    CREATE INDEX IF NOT EXISTS idx_user_avatars_user ON user_avatars(user_id);
+  `);
 }
 
 export function seedDatabase() {

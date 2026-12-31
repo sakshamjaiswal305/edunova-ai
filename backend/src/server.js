@@ -12,6 +12,7 @@ import adminRoutes from './routes/admin.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.disable('x-powered-by');
 const PORT = Number(process.env.PORT) || 5050;
 
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5175,http://localhost:5173')
@@ -50,9 +51,12 @@ app.use('/api/admin', adminRoutes);
 // Optional: serve built frontend when deployed as a single free Render service
 const distDir = resolve(__dirname, '../../frontend/dist');
 if (existsSync(distDir)) {
-  app.use(express.static(distDir));
+  app.use('/assets', express.static(resolve(distDir, 'assets'), { maxAge: '1y', immutable: true }));
+  app.use('/avatars', express.static(resolve(distDir, 'avatars'), { maxAge: '7d' }));
+  app.use(express.static(distDir, { maxAge: '1h' }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(resolve(distDir, 'index.html'));
   });
 }
