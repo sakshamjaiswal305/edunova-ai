@@ -245,7 +245,7 @@ export function initSchema() {
 
   // Performance indexes for hot quiz, leaderboard, and avatar queries
   db.exec(`
-    CREATE INDEX IF NOT EXISTS idx_questions_filter ON questions(board, medium, std, subject);
+    CREATE INDEX IF NOT EXISTS idx_questions_filter ON questions(board, medium, standard, subject);
     CREATE INDEX IF NOT EXISTS idx_users_xp ON users(xp DESC);
     CREATE INDEX IF NOT EXISTS idx_user_avatars_user ON user_avatars(user_id);
   `);
