@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Dark Mode Background (exact EduQuest cosmic grid) */
+.bg-grid {
+  background-color: #f0f9ff;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.22), transparent 36%),
+    radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.25), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.18), transparent 45%),
+    linear-gradient(to right, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: #0f172a;
+}
+
+.dark .bg-grid {
+  background-color: #070f24;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.25), transparent 38%),
+    radial-gradient(circle at 85% 12%, rgba(6, 182, 212, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(37, 99, 235, 0.22), transparent 46%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: #f8fafc;
+}
+
+/* Signature EduQuest HUD Cards */
+.hud-panel {
+  border-radius: 1.5rem;
+  border: 2px solid #7dd3fc;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  box-shadow: 0 12px 30px -14px rgba(14, 165, 233, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hud-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -16px rgba(14, 165, 233, 0.45);
+}
+
+.dark .hud-panel {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(17, 24, 39, 0.92) 100%);
+  box-shadow: 0 14px 36px -16px rgba(6, 182, 212, 0.4);
+}
+
+.dark .hud-panel:hover {
+  border-color: rgba(103, 232, 249, 0.85);
+  box-shadow: 0 20px 40px -16px rgba(56, 189, 248, 0.5);
+}
+
+/* 3D Bouncy Primary CTA */
+.launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 0 #1d4ed8, 0 14px 28px rgba(37, 99, 235, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.launch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #1d4ed8, 0 18px 34px rgba(37, 99, 235, 0.45);
+}
+
+.launch-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #1d4ed8, 0 8px 16px rgba(37, 99, 235, 0.3);
+}
+
+.dark .launch-btn {
+  border-color: #a5f3fc;
+  box-shadow: 0 6px 0 #1e3a8a, 0 14px 32px rgba(6, 182, 212, 0.35);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.28s ease-out both;
+}
+
+.animate-float {
+  animation: floatSlow 3s ease-in-out infinite;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.4);
+  border-radius: 9999px;
+}
+
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #bae6fd;
+  background: #ffffff;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: #2563eb;
+}
+
+.dark .admin-input {
+  border-color: #334155;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.dark .admin-input:focus {
+  border-color: #22d3ee;
+}

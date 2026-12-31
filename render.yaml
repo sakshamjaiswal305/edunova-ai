@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: edunova-ai
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: eduquest-data
+      mountPath: /opt/render/project/src/backend/data
+      sizeGB: 1
