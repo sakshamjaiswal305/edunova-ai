@@ -3,6 +3,7 @@ interface AvatarDisplayProps {
   alt?: string;
   className?: string;
   emojiClassName?: string;
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 const AVATAR_OBJECT_POSITION: Record<string, string> = {
@@ -31,6 +32,7 @@ export function AvatarDisplay({
   alt = 'Avatar',
   className = 'h-10 w-10 rounded-full object-cover',
   emojiClassName = 'text-2xl',
+  fetchPriority,
 }: AvatarDisplayProps) {
   const val = value || '/avatars/cool-gamer-boy.jpg';
   if (val.startsWith('/') || val.startsWith('http')) {
@@ -42,6 +44,7 @@ export function AvatarDisplay({
         className={className}
         style={{ objectPosition }}
         decoding="async"
+        fetchPriority={fetchPriority}
       />
     );
   }

@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import { existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -13,6 +14,7 @@ import adminRoutes from './routes/admin.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.disable('x-powered-by');
+app.use(compression());
 const PORT = Number(process.env.PORT) || 5050;
 
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5175,http://localhost:5173')

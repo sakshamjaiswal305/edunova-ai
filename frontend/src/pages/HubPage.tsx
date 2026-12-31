@@ -187,6 +187,7 @@ export function HubPage() {
                   alt="Your Hero Avatar"
                   className="h-full w-full object-cover"
                   emojiClassName="text-6xl"
+                  fetchPriority="high"
                 />
               </div>
               <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-3.5 py-0.5 font-display text-xs font-bold text-slate-900 shadow-md">
