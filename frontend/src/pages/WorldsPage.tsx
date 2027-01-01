@@ -91,6 +91,14 @@ export function WorldsPage() {
   const { user, openAuthModal, setUserDirect } = useAuth();
   const [worlds, setWorlds] = useState<WorldItem[]>([]);
   const [selectedIsland, setSelectedIsland] = useState<IslandNode>(ISLANDS[0]);
+  const [islandProgress] = useState<Record<string, { completed?: boolean; stars?: number; coins?: number }>>(() => {
+    try {
+      const raw = localStorage.getItem('edunova_island_progress');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
 
   const [bonusCoins, setBonusCoins] = useState(0);
   const [bonusStars, setBonusStars] = useState(0);
@@ -155,11 +163,7 @@ export function WorldsPage() {
   }
 
   function launchIsland(island: IslandNode) {
-    if (island.mode === 'boss') {
-      navigate('/bosses');
-    } else {
-      navigate('/quiz');
-    }
+    navigate(`/games/${island.id}`);
   }
 
   const liveQ = quizPool[quizIndex];
@@ -307,10 +311,15 @@ export function WorldsPage() {
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {ISLANDS.map((island, idx) => {
             const active = selectedIsland.id === island.id;
+            const prog = islandProgress[island.id];
+            const earnedStars = prog?.stars ?? 0;
             return (
               <button
                 key={island.id}
-                onClick={() => setSelectedIsland(island)}
+                onClick={() => {
+                  setSelectedIsland(island);
+                  navigate(`/games/${island.id}`);
+                }}
                 className={`group relative flex flex-col items-center rounded-3xl border-2 bg-gradient-to-b p-4 text-center shadow-lg transition-all hover:-translate-y-1 ${
                   island.gradient
                 } ${
@@ -322,12 +331,24 @@ export function WorldsPage() {
                 <span className="absolute left-3 top-2.5 rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-extrabold">
                   Lv.{idx + 1}
                 </span>
+                {prog?.completed && (
+                  <span className="absolute right-3 top-2.5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-extrabold text-white shadow">
+                    ✓ Done
+                  </span>
+                )}
                 <div className="animate-float my-2 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-4xl shadow-inner">
                   {island.emoji}
                 </div>
                 <div className="flex items-center gap-0.5 text-yellow-300 drop-shadow">
                   {Array.from({ length: island.stars }).map((_, s) => (
-                    <Star key={s} className="h-3.5 w-3.5 fill-yellow-300" />
+                    <Star
+                      key={s}
+                      className={`h-3.5 w-3.5 ${
+                        s < (prog?.completed ? earnedStars : island.stars)
+                          ? 'fill-yellow-300 text-yellow-300'
+                          : 'text-white/40'
+                      }`}
+                    />
                   ))}
                 </div>
                 <h2 className="mt-1 font-display text-base font-bold drop-shadow-sm">
@@ -439,9 +460,12 @@ export function WorldsPage() {
             <h3 className="font-display text-base font-bold text-emerald-700 dark:text-emerald-300">
               🏃 Action Mini-Game
             </h3>
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-              PLAYABLE
-            </span>
+            <Link
+              to="/games/dino-world"
+              className="text-[11px] font-bold text-emerald-600 hover:underline dark:text-emerald-400"
+            >
+              Full Screen →
+            </Link>
           </div>
           <MiniRunnerGame onCollectReward={handleRunnerReward} />
         </div>

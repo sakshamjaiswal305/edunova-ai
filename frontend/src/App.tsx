@@ -13,6 +13,7 @@ const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m
 const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const QuizSelectPage = lazy(() => import('./pages/QuizSelectPage').then((m) => ({ default: m.QuizSelectPage })));
+const LevelGamePage = lazy(() => import('./pages/LevelGamePage').then((m) => ({ default: m.LevelGamePage })));
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/play" element={<PlayArenaPage />} />
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/games/:levelId" element={<LevelGamePage />} />
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </Suspense>
