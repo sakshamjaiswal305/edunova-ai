@@ -165,10 +165,10 @@ export function WorldsPage() {
   const liveQ = quizPool[quizIndex];
   const activePrompt = liveQ ? liveQ.prompt : FALLBACK_QUIZZES[ageTier].prompt;
   const activeOptions = liveQ
-    ? [liveQ.option_a, liveQ.option_b, liveQ.option_c, liveQ.option_d]
+    ? [liveQ.options.A, liveQ.options.B, liveQ.options.C, liveQ.options.D]
     : FALLBACK_QUIZZES[ageTier].options;
   const correctIdx = liveQ
-    ? ['A', 'B', 'C', 'D'].indexOf(liveQ.correct_option)
+    ? ['A', 'B', 'C', 'D'].indexOf(liveQ.correctOption)
     : FALLBACK_QUIZZES[ageTier].answer;
 
   function pickQuizOption(idx: number) {
@@ -529,7 +529,7 @@ export function WorldsPage() {
                   <Award className="h-3.5 w-3.5 text-purple-500" /> Badges Earned
                 </span>
                 <span className="text-purple-600 dark:text-purple-300">
-                  {(user?.badges?.length ?? 0) + (bonusStars > 0 ? 1 : 0)} Unlocked
+                  {(user?.defeatedBossesCount ?? 0) + (bonusStars > 0 ? 1 : 0)} Unlocked
                 </span>
               </div>
             </div>
