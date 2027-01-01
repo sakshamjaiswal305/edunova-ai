@@ -83,21 +83,27 @@ function MathIslandGame({ onWin }: { onWin: (stars: number, coins: number) => vo
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 text-center">
-      <div className="flex items-center justify-between rounded-2xl bg-emerald-500/15 px-5 py-3 text-sm font-extrabold">
+      <div className="flex items-center justify-between rounded-2xl border border-emerald-300/60 bg-emerald-500/15 px-5 py-3 text-sm font-extrabold">
         <span>Round {round} / 8</span>
+        <div className="mx-4 hidden h-2.5 flex-1 overflow-hidden rounded-full bg-emerald-200 sm:block dark:bg-slate-800">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-300"
+            style={{ width: `${(round / 8) * 100}%` }}
+          />
+        </div>
         <span className="text-amber-600 dark:text-amber-300">🔥 Streak: {streak}</span>
-        <span className="text-emerald-600 dark:text-emerald-300">Score: {score}</span>
+        <span className="ml-3 text-emerald-600 dark:text-emerald-300">💎 {score * 15} Coins</span>
       </div>
 
-      <div className="rounded-3xl border-4 border-emerald-300 bg-gradient-to-b from-emerald-50 to-teal-50 p-8 shadow-xl dark:border-emerald-500/40 dark:from-slate-900 dark:to-emerald-950">
-        <div className="text-sm font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          Solve to Unlock the Treasure!
+      <div className="rounded-[2rem] border-4 border-b-8 border-emerald-300 bg-gradient-to-b from-emerald-50 via-teal-50 to-cyan-50 p-8 shadow-2xl dark:border-emerald-500/40 dark:from-slate-900 dark:to-emerald-950">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+          🏝️ Solve to Unlock the Treasure!
         </div>
-        <div className="my-5 font-display text-5xl font-bold text-slate-900 sm:text-6xl dark:text-white">
+        <div className="my-6 font-display text-5xl font-bold text-slate-900 sm:text-6xl dark:text-white">
           {problem.text}
         </div>
         {feedback && (
-          <div className="mb-4 text-base font-extrabold text-amber-600 dark:text-amber-300">
+          <div className="mb-5 inline-block rounded-full bg-amber-100 px-5 py-1.5 text-base font-extrabold text-amber-700 shadow dark:bg-amber-500/20 dark:text-amber-300">
             {feedback}
           </div>
         )}
@@ -106,7 +112,7 @@ function MathIslandGame({ onWin }: { onWin: (stars: number, coins: number) => vo
             <button
               key={opt}
               onClick={() => pick(opt)}
-              className="rounded-2xl border-2 border-emerald-300 bg-white py-5 font-display text-3xl font-bold text-slate-900 shadow-md transition hover:-translate-y-1 hover:border-emerald-500 hover:bg-emerald-500 hover:text-white active:scale-95 dark:border-emerald-500/40 dark:bg-slate-800 dark:text-white"
+              className="rounded-2xl border-2 border-b-[6px] border-emerald-400 bg-white py-5 font-display text-3xl font-bold text-slate-900 shadow-lg transition hover:-translate-y-1 hover:bg-emerald-500 hover:text-white active:translate-y-0.5 dark:border-emerald-500/50 dark:bg-slate-800 dark:text-white"
             >
               {opt}
             </button>
@@ -251,12 +257,30 @@ function DinoWorldGame({ onWin }: { onWin: (stars: number, coins: number) => voi
         }
       }
 
-      // Sky
+      // Sky & Sun
       const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#0ea5e9');
+      sky.addColorStop(0, '#0284c7');
       sky.addColorStop(1, '#bae6fd');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
+
+      // Glowing Sun
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
+      ctx.beginPath();
+      ctx.arc(W - 85, 55, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fluffy Drifting Clouds
+      const cloudOffset = (frame * 0.4) % (W + 200);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (const cx of [120, 420, 720]) {
+        const xPos = ((cx - cloudOffset + W + 200) % (W + 200)) - 100;
+        ctx.beginPath();
+        ctx.arc(xPos, 62, 18, 0, Math.PI * 2);
+        ctx.arc(xPos + 20, 56, 24, 0, Math.PI * 2);
+        ctx.arc(xPos + 42, 62, 18, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       // Hills
       ctx.fillStyle = '#4ade80';
@@ -722,11 +746,29 @@ export function LevelGamePage() {
             <h1 className="font-display text-2xl font-bold">{meta.name}</h1>
           </div>
         </div>
+
+        {/* Quick Level Switcher Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200 bg-white/80 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/80">
+          {LEVEL_ORDER.map((lvl) => (
+            <button
+              key={lvl.id}
+              onClick={() => navigate(`/games/${lvl.id}`)}
+              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${
+                lvl.id === meta.id
+                  ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow'
+                  : 'text-slate-600 hover:bg-sky-50 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              {lvl.emoji} Lv.{lvl.level}
+            </button>
+          ))}
+        </div>
+
         <Link
           to="/worlds"
           className="rounded-full border border-sky-300 bg-white px-4 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 dark:border-cyan-500/40 dark:bg-slate-900 dark:text-cyan-300"
         >
-          ← Back to Adventure Map
+          ← Adventure Map
         </Link>
       </div>
 

@@ -287,77 +287,104 @@ export function WorldsPage() {
       </section>
 
       {/* Colourful Adventure Island Map */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-sky-300/80 bg-gradient-to-b from-sky-400 via-cyan-400 to-blue-500 p-5 text-white shadow-xl dark:border-cyan-500/40 dark:from-sky-900 dark:via-blue-900 dark:to-indigo-950">
-        <div className="pointer-events-none absolute -left-10 top-4 h-20 w-40 rounded-full bg-white/20 blur-xl" />
-        <div className="pointer-events-none absolute right-6 top-6 h-16 w-36 rounded-full bg-white/20 blur-xl" />
+      <section className="relative overflow-hidden rounded-[2rem] border-4 border-sky-300/90 bg-gradient-to-b from-sky-400 via-cyan-500 to-blue-600 p-5 text-white shadow-2xl sm:p-7 dark:border-cyan-400/40 dark:from-sky-900 dark:via-blue-950 dark:to-indigo-950">
+        {/* Decorative ocean waves & clouds */}
+        <div className="pointer-events-none absolute -left-12 top-4 h-24 w-48 rounded-full bg-white/20 blur-2xl" />
+        <div className="pointer-events-none absolute right-8 top-6 h-20 w-44 rounded-full bg-white/20 blur-2xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-blue-900/30 to-transparent" />
 
-        <div className="relative mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="relative mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold drop-shadow sm:text-3xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-yellow-200 backdrop-blur-xs">
+              ✨ 5 Playable Worlds
+            </span>
+            <h1 className="mt-1 font-display text-2xl font-bold drop-shadow-md sm:text-3xl">
               🗺️ Adventure Island Map
             </h1>
             <p className="text-xs font-semibold text-sky-50/95 sm:text-sm">
-              Pick an island to explore colourful learning levels, earn stars &amp; unlock rewards!
+              Pick an island to play full-screen learning games, earn stars &amp; unlock rewards!
             </p>
           </div>
           <button
             onClick={() => launchIsland(selectedIsland)}
-            className="rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-5 py-2 font-display text-sm font-bold text-slate-900 shadow-lg transition hover:scale-105"
+            className="rounded-full border-b-4 border-amber-600 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 px-6 py-2.5 font-display text-sm font-bold text-slate-900 shadow-xl transition hover:scale-105 active:translate-y-0.5"
           >
             🚀 Play {selectedIsland.name} →
           </button>
         </div>
 
-        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {ISLANDS.map((island, idx) => {
-            const active = selectedIsland.id === island.id;
-            const prog = islandProgress[island.id];
-            const earnedStars = prog?.stars ?? 0;
-            return (
-              <button
-                key={island.id}
-                onClick={() => {
-                  setSelectedIsland(island);
-                  navigate(`/games/${island.id}`);
-                }}
-                className={`group relative flex flex-col items-center rounded-3xl border-2 bg-gradient-to-b p-4 text-center shadow-lg transition-all hover:-translate-y-1 ${
-                  island.gradient
-                } ${
-                  active
-                    ? 'scale-[1.03] border-yellow-300 ring-4 ring-yellow-300/60'
-                    : 'border-white/50 opacity-95 hover:opacity-100'
-                }`}
-              >
-                <span className="absolute left-3 top-2.5 rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-extrabold">
-                  Lv.{idx + 1}
-                </span>
-                {prog?.completed && (
-                  <span className="absolute right-3 top-2.5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-extrabold text-white shadow">
-                    ✓ Done
+        {/* Winding SVG Path behind Islands on Desktop */}
+        <div className="relative">
+          <svg
+            viewBox="0 0 1000 120"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute left-0 top-1/2 hidden h-28 w-full -translate-y-1/2 lg:block"
+          >
+            <path
+              d="M 80 40 Q 200 100, 300 65 T 500 45 T 700 75 T 920 45"
+              fill="none"
+              stroke="rgba(253, 224, 71, 0.75)"
+              strokeWidth="8"
+              strokeDasharray="14 12"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {ISLANDS.map((island, idx) => {
+              const active = selectedIsland.id === island.id;
+              const prog = islandProgress[island.id];
+              const earnedStars = prog?.stars ?? 0;
+              const stagger = idx % 2 === 1 ? 'lg:translate-y-3' : 'lg:-translate-y-1';
+              return (
+                <button
+                  key={island.id}
+                  onClick={() => {
+                    setSelectedIsland(island);
+                    navigate(`/games/${island.id}`);
+                  }}
+                  className={`group relative flex flex-col items-center rounded-[1.75rem] border-2 border-b-[6px] bg-gradient-to-b p-4 text-center shadow-xl transition-all duration-200 hover:-translate-y-2 ${
+                    island.gradient
+                  } ${stagger} ${
+                    active
+                      ? 'border-yellow-200 ring-4 ring-yellow-300/70'
+                      : 'border-white/60 hover:border-yellow-200'
+                  }`}
+                >
+                  <span className="absolute left-3 top-2.5 rounded-full bg-slate-950/35 px-2.5 py-0.5 text-[10px] font-extrabold backdrop-blur-xs">
+                    Lv.{idx + 1}
                   </span>
-                )}
-                <div className="animate-float my-2 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-4xl shadow-inner">
-                  {island.emoji}
-                </div>
-                <div className="flex items-center gap-0.5 text-yellow-300 drop-shadow">
-                  {Array.from({ length: island.stars }).map((_, s) => (
-                    <Star
-                      key={s}
-                      className={`h-3.5 w-3.5 ${
-                        s < (prog?.completed ? earnedStars : island.stars)
-                          ? 'fill-yellow-300 text-yellow-300'
-                          : 'text-white/40'
-                      }`}
-                    />
-                  ))}
-                </div>
-                <h2 className="mt-1 font-display text-base font-bold drop-shadow-sm">
-                  {island.name}
-                </h2>
-                <p className="mt-0.5 text-[11px] font-semibold text-white/90">{island.subtitle}</p>
-              </button>
-            );
-          })}
+                  {prog?.completed && (
+                    <span className="absolute right-3 top-2.5 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow">
+                      ✓ Done
+                    </span>
+                  )}
+                  <div className="animate-float my-2.5 flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-white/50 bg-white/25 text-4xl shadow-inner backdrop-blur-xs transition group-hover:scale-110">
+                    {island.emoji}
+                  </div>
+                  <div className="flex items-center gap-0.5 text-yellow-300 drop-shadow">
+                    {Array.from({ length: island.stars }).map((_, s) => (
+                      <Star
+                        key={s}
+                        className={`h-4 w-4 ${
+                          s < (prog?.completed ? earnedStars : island.stars)
+                            ? 'fill-yellow-300 text-yellow-300'
+                            : 'text-white/40'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <h2 className="mt-1.5 font-display text-base font-bold drop-shadow-sm">
+                    {island.name}
+                  </h2>
+                  <p className="mt-0.5 text-[11px] font-semibold text-white/90">{island.subtitle}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3.5 py-1 text-[11px] font-extrabold text-slate-900 shadow transition group-hover:bg-yellow-300">
+                    Play Now →
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {worlds.length > 0 && (
