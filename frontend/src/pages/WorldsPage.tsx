@@ -109,11 +109,11 @@ export function WorldsPage() {
 
   return (
     <div className="animate-fade-up space-y-4 pb-5">
-      {/* Main Floating Sky & Ocean Island World */}
-      <section className="relative overflow-hidden rounded-[2rem] border-4 border-sky-300 bg-gradient-to-b from-sky-400 via-sky-500 to-blue-600 p-4 text-white shadow-2xl sm:p-6 dark:border-cyan-400/40 dark:from-sky-900 dark:via-blue-950 dark:to-indigo-950">
-        {/* Decorative clouds & distant sky glow */}
-        <div className="pointer-events-none absolute left-1/4 top-2 h-24 w-64 rounded-full bg-white/25 blur-2xl" />
-        <div className="pointer-events-none absolute right-10 top-6 h-20 w-52 rounded-full bg-white/20 blur-2xl" />
+      {/* Main Floating Sky & Ocean Island World (Light: Sunny Sky | Dark: Cosmic Starlit Night) */}
+      <section className="relative overflow-hidden rounded-[2rem] border-4 border-sky-300 bg-gradient-to-b from-sky-400 via-sky-500 to-blue-600 p-4 text-white shadow-2xl sm:p-6 dark:border-indigo-400/40 dark:from-[#070b24] dark:via-[#161142] dark:to-[#0c214a]">
+        {/* Decorative clouds / nebula glow */}
+        <div className="pointer-events-none absolute left-1/4 top-2 h-24 w-64 rounded-full bg-white/25 blur-2xl dark:bg-fuchsia-500/20" />
+        <div className="pointer-events-none absolute right-10 top-6 h-20 w-52 rounded-full bg-white/20 blur-2xl dark:bg-cyan-400/20" />
 
         {/* Top Row: Mascot + Wooden Sign & Top-Right Treasure Chest Sign */}
         <div className="relative mb-4 flex flex-wrap items-center justify-between gap-4">
@@ -178,7 +178,7 @@ export function WorldsPage() {
                   className={`group relative flex cursor-pointer flex-col items-center transition-all duration-200 hover:-translate-y-2 ${island.offsetClass}`}
                 >
                   {/* Floating Grass & Rock Island */}
-                  <div className="relative flex w-full flex-col items-center rounded-[2rem] border-2 border-emerald-200/80 border-b-[10px] border-b-amber-900 bg-gradient-to-b from-lime-400 via-emerald-500 to-green-700 p-4 text-center shadow-2xl">
+                  <div className="relative flex w-full flex-col items-center rounded-[2rem] border-2 border-emerald-200/80 border-b-[10px] border-b-amber-900 bg-gradient-to-b from-lime-400 via-emerald-500 to-green-700 p-4 text-center shadow-2xl dark:border-cyan-300/60 dark:border-b-[#2c190c] dark:from-emerald-500/90 dark:via-teal-700/95 dark:to-slate-900 dark:shadow-cyan-500/25">
                     {prog?.completed && (
                       <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-yellow-300 text-slate-900 shadow">
                         <Check className="h-3.5 w-3.5 stroke-[3]" />
@@ -228,8 +228,8 @@ export function WorldsPage() {
 
       {/* Bottom 4 Exact Style Cards */}
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {/* 1. Your Progress (Warm Wooden Frame) */}
-        <div className="flex flex-col justify-between rounded-3xl border-4 border-amber-950/80 bg-gradient-to-b from-[#8b5229] via-[#6e3e1c] to-[#4f2b12] p-4 text-white shadow-xl">
+        {/* 1. Your Progress (Warm Wooden Frame / Dark Wood Nocturnal Frame) */}
+        <div className="flex flex-col justify-between rounded-3xl border-4 border-amber-950/80 bg-gradient-to-b from-[#8b5229] via-[#6e3e1c] to-[#4f2b12] p-4 text-white shadow-xl dark:border-amber-500/45 dark:from-[#3d2110] dark:via-[#2c170b] dark:to-[#1e0f07] dark:shadow-amber-500/10">
           <div className="flex items-center gap-2 font-display text-base font-bold text-amber-100">
             <Crown className="h-5 w-5 fill-amber-300 text-amber-300" />
             <span>Your Progress</span>
@@ -346,8 +346,8 @@ export function WorldsPage() {
           />
         </div>
 
-        {/* 4. Rewards & Achievements (Warm Wooden Frame) */}
-        <div className="flex flex-col justify-between rounded-3xl border-4 border-amber-950/80 bg-gradient-to-b from-[#8b5229] via-[#6e3e1c] to-[#4f2b12] p-4 text-white shadow-xl">
+        {/* 4. Rewards & Achievements (Warm Wooden Frame / Dark Wood Nocturnal Frame) */}
+        <div className="flex flex-col justify-between rounded-3xl border-4 border-amber-950/80 bg-gradient-to-b from-[#8b5229] via-[#6e3e1c] to-[#4f2b12] p-4 text-white shadow-xl dark:border-amber-500/45 dark:from-[#3d2110] dark:via-[#2c170b] dark:to-[#1e0f07] dark:shadow-amber-500/10">
           <div className="flex items-center gap-2 font-display text-base font-bold text-amber-100">
             <Trophy className="h-5 w-5 text-amber-300" />
             <span>Rewards &amp; Achievements</span>
